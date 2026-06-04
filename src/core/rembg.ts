@@ -1,8 +1,12 @@
 // rembg 包装层
 // 通过 @bunnio/rembg-web 完成模型加载 + 推理，并提供 alpha mask 接口
 
-import { remove as rembgRemove, newSession, clearModelCache, imageUtils } from '@bunnio/rembg-web';
+import { remove as rembgRemove, newSession, clearModelCache, imageUtils, rembgConfig } from '@bunnio/rembg-web';
 import type { ModelId, ProgressState } from '../lib/types';
+
+// 配置模型从相对路径加载
+// （默认是 /models，在子路径部署下会指向错误位置）
+rembgConfig.setBaseUrl('./models');
 
 const MODEL_MAP: Record<ModelId, string> = {
   'u2netp': 'u2netp',
